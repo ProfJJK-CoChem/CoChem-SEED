@@ -9,7 +9,7 @@ Zero unphysical pseudo-random arithmetic perturbations.
 from typing import Dict, Any, List
 import logging
 from rdkit import Chem
-from rdkit.Chem import AllChem, Descriptors
+from rdkit.Chem import AllChem
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +93,7 @@ def generate_3d(smiles: str) -> Dict[str, Any]:
             raise RuntimeError(f"Failed to generate 3D conformer embedding for SMILES: {smiles}")
 
     try:
-        # Optimize using MMFF94 force field
+        # Optimize using MMFF94 force field (or UFF if MMFF94 parameters are unavailable)
         mmff_props = AllChem.MMFFGetMoleculeProperties(mol)
         if mmff_props is not None:
             AllChem.MMFFOptimizeMolecule(mol, maxIters=500)
@@ -102,8 +102,7 @@ def generate_3d(smiles: str) -> Dict[str, Any]:
             AllChem.UFFOptimizeMolecule(mol, maxIters=500)
             engine = "RDKit-UFF"
     except Exception as exc:
-        logger.warning(f"Force field optimization failed ({exc}); returning raw embedded coordinates.")
-        engine = "RDKit-Embedded-Raw"
+        raise RuntimeError(f"Force-field 3D optimization failed for SMILES {smiles!r}: {exc}") from exc
 
     xyz = Chem.MolToXYZBlock(mol)
     return {

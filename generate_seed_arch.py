@@ -50,10 +50,16 @@ If a student's Codespace connection drops or they prefer offline study, the `ele
 - The `socratic_llm.py` dynamically penalizes brute-force guessing and rewards students who type chemical justifications explaining the variance between the MACE theoretical peak and the SDBS experimental peak.
 """
 
-with open(filepath, 'w', encoding='utf-8') as f:
-    f.write(content)
-
 import logging
 
 logger = logging.getLogger("Generate_Seed_Arch")
-logger.info(f"Generated architecture document at {filepath}")
+
+
+def main() -> None:
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(content)
+    logger.info(f"Generated architecture document at {filepath}")
+
+
+if __name__ == "__main__":
+    main()
