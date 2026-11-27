@@ -56,10 +56,16 @@ You will build a premium Glassmorphism UI in `frontend/`.
 Once you have written all of the above code, you must execute the `.devcontainer` locally to verify that ports 3000 and 8000 successfully communicate and the MLFF engines execute flawlessly.
 """
 
-with open(filepath, 'w', encoding='utf-8') as f:
-    f.write(content)
-
 import logging
 
 logger = logging.getLogger("Generate_Seed_Workflow")
-logger.info(f"Generated workflow document at {filepath}")
+
+
+def main() -> None:
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(content)
+    logger.info(f"Generated workflow document at {filepath}")
+
+
+if __name__ == "__main__":
+    main()

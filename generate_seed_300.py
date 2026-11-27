@@ -23,21 +23,27 @@ cat8 = [f"{i}. [Academic Rigor] Utilize the bundled Thessues engine to calculate
 cat9 = [f"{i}. [Didactic Experience] Build an interactive Mass-Spec puzzle game where students drag-and-drop structural fragments to build the parent ion matching the m/z base peak." for i in range(241, 271)]
 cat10 = [f"{i}. [Student Understanding] Implement a 'Theory Inspector' that explains magnetic anisotropy visually when a student incorrectly assigns an aromatic proton, validating against MACE-OFF24 geometries." for i in range(271, 301)]
 
-with open(filepath, 'w', encoding='utf-8') as f:
-    f.write(header)
-    f.write("\n## 1. Academic Rigor & MACE-OFF24 Linkage\n" + "\n".join(cat1))
-    f.write("\n\n## 2. NIST & SDBS Database Integration\n" + "\n".join(cat2))
-    f.write("\n\n## 3. Didactic Educational Experience & MACE IR\n" + "\n".join(cat3))
-    f.write("\n\n## 4. Student Engagement & Thessues Integrations\n" + "\n".join(cat4))
-    f.write("\n\n## 5. UI/UX and Codespace GUI Integration\n" + "\n".join(cat5))
-    f.write("\n\n## 6. Socratic Grading (RAI Overhaul)\n" + "\n".join(cat6))
-    f.write("\n\n## 7. Scientific Validity & Raw Spectral Parsing\n" + "\n".join(cat7))
-    f.write("\n\n## 8. Theoretical vs Experimental Reconciliation\n" + "\n".join(cat8))
-    f.write("\n\n## 9. Interactive Fragmentation Modeling\n" + "\n".join(cat9))
-    f.write("\n\n## 10. Core Understanding & Physics Explanations\n" + "\n".join(cat10))
-    f.write("\n")
-
 import logging
 
 logger = logging.getLogger("Generate_Seed_300")
-logger.info(f"Generated 300 suggestions at {filepath}")
+
+
+def main() -> None:
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(header)
+        f.write("\n## 1. Academic Rigor & MACE-OFF24 Linkage\n" + "\n".join(cat1))
+        f.write("\n\n## 2. NIST & SDBS Database Integration\n" + "\n".join(cat2))
+        f.write("\n\n## 3. Didactic Educational Experience & MACE IR\n" + "\n".join(cat3))
+        f.write("\n\n## 4. Student Engagement & Thessues Integrations\n" + "\n".join(cat4))
+        f.write("\n\n## 5. UI/UX and Codespace GUI Integration\n" + "\n".join(cat5))
+        f.write("\n\n## 6. Socratic Grading (RAI Overhaul)\n" + "\n".join(cat6))
+        f.write("\n\n## 7. Scientific Validity & Raw Spectral Parsing\n" + "\n".join(cat7))
+        f.write("\n\n## 8. Theoretical vs Experimental Reconciliation\n" + "\n".join(cat8))
+        f.write("\n\n## 9. Interactive Fragmentation Modeling\n" + "\n".join(cat9))
+        f.write("\n\n## 10. Core Understanding & Physics Explanations\n" + "\n".join(cat10))
+        f.write("\n")
+    logger.info(f"Generated 300 suggestions at {filepath}")
+
+
+if __name__ == "__main__":
+    main()
